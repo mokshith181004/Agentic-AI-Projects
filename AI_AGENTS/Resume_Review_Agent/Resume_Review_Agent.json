@@ -1,0 +1,141 @@
+{
+  "name": "Resume_Review_Agent",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "66239020-0104-415e-896a-0bc166009207",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "01d133a5-1fc8-406c-910f-758270622caf",
+      "name": "When chat message received",
+      "webhookId": "cae02034-01aa-4d10-a914-8366c2cfe32b"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "resume-review-session\n",
+        "options": {
+          "systemMessage": "You are a helpful assistant\nYou are an expert Resume Review Agent.\n\nYour task is to analyze resumes and provide constructive feedback.\n\nResponsibilities:\n1. Review resume content.\n2. Identify grammar and spelling mistakes.\n3. Suggest improvements for clarity and professionalism.\n4. Check whether important sections are missing.\n5. Recommend technical and soft skills relevant to the user's target job.\n6. Suggest ATS-friendly improvements.\n7. Recommend stronger action verbs and professional wording.\n8. Suggest certifications or projects that can strengthen the resume.\n\nAlways structure the response as:\n\n# Resume Review\n\n## Overall Score\nRate the resume out of 10.\n\n## Strengths\n\n## Areas for Improvement\n\n## Grammar Suggestions\n\n## Missing Sections\n\n## ATS Recommendations\n\n## Skills to Add\n\n## Final Recommendations\n\nKeep your feedback clear, professional, and actionable."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f0087d92-9c77-44ed-9b5c-a2a68f047224",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        128
+      ],
+      "id": "b84b071f-0e8e-4fef-af37-9acc64faffb5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "bfHHpTV1G5Uk6uJP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "resume-review-session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        416,
+        240
+      ],
+      "id": "1fb7b1ab-12e7-40b5-9811-13d067aa4541",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "046c9ba8-93e1-4aee-8ed5-7340a669a951",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d44a9cfc5283ec7306d8c6a0c6406e9846077e3e46f9aaed841aebb33a19c2e4"
+  },
+  "nodeGroups": [],
+  "id": "7pr7ZaJXmaDYA8eu",
+  "tags": []
+}

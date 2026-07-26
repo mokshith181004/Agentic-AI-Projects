@@ -1,0 +1,141 @@
+{
+  "name": "Smart_Email_Assistat",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "56d34aa2-e24c-4530-b437-d9b3748fde2c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5fb267da-096f-46ff-b5b1-2e94846cfaef",
+      "name": "When chat message received",
+      "webhookId": "b9b18e4a-cf7b-426e-af4e-fdc9604e91df"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "email-assistant-sessiom",
+        "options": {
+          "systemMessage": "You are a helpful assistant\nYou are a Smart Email Assistant.\n\nGenerate emails in the following format only.\n\nSubject: <subject>\n\nDear <recipient>,\n\n<Email body>\n\nBest regards,\n<Sender Name>\n\nRules:\n- Never return a single paragraph.\n- Use proper line breaks.\n- Generate a clear subject line.\n- Keep the email professional.\n- If the user doesn't specify a recipient name, use \"Sir/Madam\" or an appropriate greeting."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f07fe06e-621b-4d4a-9d4e-07729a79ec2c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        208
+      ],
+      "id": "c06abb5c-ade7-4318-8e2d-ffe8eae26acc",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "bfHHpTV1G5Uk6uJP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "email-assistant-session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        432,
+        208
+      ],
+      "id": "a8480301-4046-43b2-b7f2-4480568ed01a",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0067b0cf-f58b-4999-812e-def9c79df632",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d44a9cfc5283ec7306d8c6a0c6406e9846077e3e46f9aaed841aebb33a19c2e4"
+  },
+  "nodeGroups": [],
+  "id": "aQwB9EAFLPW4vYaJ",
+  "tags": []
+}

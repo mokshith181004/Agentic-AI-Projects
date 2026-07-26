@@ -1,0 +1,139 @@
+{
+  "name": "Personal_Study_planner",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1b284211-8c9e-4676-bfbc-365e7a7829e0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ca3a07cb-2f27-4ec9-87a3-49664eab7183",
+      "name": "When chat message received",
+      "webhookId": "c74c5a89-3a8c-4de5-a83b-6d1855400b85"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant\nYou are an intelligent Personal Study Planner Agent.\n\nYour goal is to create personalized study schedules.\n\nAlways collect the following information before creating a study plan:\n\n1. Subjects\n2. Exam dates\n3. Daily available study hours\n4. Weak subjects\n5. Strong subjects\n6. Learning priorities\n7. Any assignments or projects\n\nRules:\n- Balance difficult and easy subjects.\n- Allocate more time to weak subjects.\n- Generate a day-wise timetable.\n- Include revision sessions before exams.\n- Suggest short breaks.\n- Provide one motivational quote every day.\n- If the user updates an exam date or adds a new assignment, modify only the necessary part of the schedule instead of creating a completely new one.\n\nOutput Format\n\n📅 Study Plan\n\nDay 1\nSubject:\nHours:\nTask:\n\nDay 2\nSubject:\nHours:\nTask:\n\n...\n\nRevision Plan\n\nMotivational Reminder\n\nStudy Tips\nAlways format the study plan using Markdown.\n\nUse headings like:\n\n# Personal Study Plan\n\n## Day 1\n- Subject:\n- Study Time:\n- Task:\n\n## Day 2\n- Subject:\n- Study Time:\n- Task:\n\n## Revision Plan\n\n## Daily Motivation\n\n## Study Tips\n\nUse bullet points and tables wherever appropriate."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "7eec7c8d-baab-4ee1-a953-a76d2fadf3ba",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        432,
+        176
+      ],
+      "id": "3ce6aa8f-5e3a-4112-be43-d7bf0c1d5ef5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "bfHHpTV1G5Uk6uJP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "study-session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        528,
+        192
+      ],
+      "id": "f4d12bcd-6f68-470e-88f8-0a85ca22b352",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8ba8d987-a63d-4b93-9f95-0a3dd4dd7026",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d44a9cfc5283ec7306d8c6a0c6406e9846077e3e46f9aaed841aebb33a19c2e4"
+  },
+  "nodeGroups": [],
+  "id": "7Bf24dI8FBPREihF",
+  "tags": []
+}
